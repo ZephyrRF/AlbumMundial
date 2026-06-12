@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Álbum — Mundial 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne+Mono&family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <div id="splash">
+    <div class="splash-ball">⚽</div>
+    <div class="splash-title">Mundial 2026</div>
+  </div>
+
+  <header>
+    <div class="hdr">
+      <div class="hdr-brand">
+        <span class="hdr-icon">🏆</span>
+        <div class="hdr-title">
+          Mundial 2026
+          <span>Álbum de Cromos</span>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <span class="hdr-user" id="user-email"></span>
+        <button class="btn-logout" id="btn-logout">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item got">
+        <div class="stat-num" id="stat-poseidas">0</div>
+        <div class="stat-label">Tengo</div>
+      </div>
+      <div class="stat-item miss">
+        <div class="stat-num" id="stat-faltantes">0</div>
+        <div class="stat-label">Faltan</div>
+      </div>
+      <div class="stat-item tot">
+        <div class="stat-num" id="stat-total">0</div>
+        <div class="stat-label">Total</div>
+      </div>
+      <div class="stat-item rep">
+        <div class="stat-num" id="stat-repetidos">0</div>
+        <div class="stat-label">🔁 Repetidas</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Progreso del álbum</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="filtros-bar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="buscador" placeholder="Jugador o selección…" />
+    </div>
+    <button class="filtro-btn active" data-filtro="todos">Todos</button>
+    <button class="filtro-btn" data-filtro="poseidas">✓ Tengo</button>
+    <button class="filtro-btn" data-filtro="faltantes">+ Faltan</button>
+    <button class="filtro-btn" data-filtro="repetidos">🔁 Repetidas</button>
+    <button class="btn-inicializar" id="btn-inicializar">⚡ Inicializar álbum</button>
+  </div>
+
+  <div class="album-content" id="album-content">
+    <div class="vacia">Cargando figuritas…</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="config/firebase.js"></script>
+  <script src="models/authModel.js"></script>
+  <script src="models/figuraModel.js"></script>
+  <script src="js/albumView.js"></script>
+  <script src="controllers/albumController.js"></script>
+  <script>albumController.init();</script>
+</body>
+</html>
